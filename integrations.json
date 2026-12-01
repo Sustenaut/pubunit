@@ -1,4 +1,5 @@
 {
+  "version": 2,
   "uses": [
     {
       "plugin": "crates-io.publish",
@@ -10,19 +11,14 @@
     {
       "plugin": "github.app-token",
       "paths": [
-        ".github/workflows/main.yml",
-        ".github/workflows/pr.yml",
-        ".github/workflows/queue.yml"
+        ".github/workflows/ci.yml"
       ],
       "mode": "required"
     },
     {
       "plugin": "sonarcloud.scan",
       "paths": [
-        ".github/workflows/main.yml",
-        ".github/workflows/nightly.yml",
-        ".github/workflows/pr.yml",
-        ".github/workflows/queue.yml"
+        ".github/workflows/ci.yml"
       ],
       "mode": "required"
     }
@@ -45,5 +41,13 @@
   ],
   "own_hosts": [
     "sustenaut.eu"
+  ],
+  "outside_caller": [
+    {
+      "path": "tools/gen-ucum-table.py",
+      "program": "cargo",
+      "until": "2026-12-31",
+      "reason": "Not moved onto Caller.run yet, when the nightly moved the integrations scan"
+    }
   ]
 }
