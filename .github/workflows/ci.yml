@@ -1,0 +1,113 @@
+# Written by `pubrules sync` from the ci block of pubrules.json. Do not edit:
+# change pubrules.json and run `pubrules sync`.
+name: ci
+
+on:
+  pull_request:
+  merge_group:
+  push: { branches: [main] }
+  schedule: [{ cron: '17 3 * * *' }]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# A pull request's new commit cancels its run in progress; a run on any
+# other event is never cancelled, nor replaced while it waits.
+concurrency:
+  group: ${{ github.event_name == 'pull_request' && format('ci-pr-{0}', github.event.pull_request.number) || format('ci-{0}', github.run_id) }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  # pubrules' CI for this kind of repository: the jobs `plan` names for
+  # each event, each pubrules' own reusable workflow at the same commit,
+  # and `passed` (ci / passed), the check a ruleset requires.
+  ci:
+    uses: Sustenaut/pubrules/.github/workflows/rust-ci.yml@eaed8e17d58eaa5c2f09432ec56ca2bd83376986 # v0.54.0
+    with:
+      plan: |
+        {
+          "on": {
+            "pull_request": {
+              "gates": "run",
+              "test": "run",
+              "functional": "run",
+              "audit": "run",
+              "osv": "run",
+              "review": "run",
+              "sonar": "run"
+            },
+            "merge_group": {
+              "gates": "run",
+              "test": "run",
+              "functional": "run",
+              "msrv": "run",
+              "fuzz": "run",
+              "cross": "run",
+              "audit": "run",
+              "osv": "run"
+            },
+            "push": {
+              "tested": "run",
+              "gates": "untested",
+              "test": "untested",
+              "functional": "untested",
+              "msrv": "untested",
+              "fuzz": "untested",
+              "cross": "untested",
+              "audit": "untested",
+              "osv": "untested",
+              "sonar": "scan"
+            },
+            "schedule": {
+              "gates": "run",
+              "test": "run",
+              "functional": "run",
+              "msrv": "run",
+              "fuzz": "run",
+              "cross": "run",
+              "audit": "run",
+              "osv": "run",
+              "toolchains": "run",
+              "sonar": "run"
+            },
+            "workflow_dispatch": {
+              "gates": "run",
+              "test": "run",
+              "functional": "run",
+              "msrv": "run",
+              "fuzz": "run",
+              "cross": "run",
+              "audit": "run",
+              "osv": "run",
+              "toolchains": "run",
+              "sonar": "run"
+            }
+          },
+          "required": {
+            "gates": "fmt-check lint doc doc-coverage-check publish-check",
+            "functional": "functional vectors-check supply-chain-check",
+            "audit": "deny vet"
+          }
+        }
+      gates: "guard-floats ucum-table-check"
+      functional: "script-tests"
+      sonar-args: "-Dsonar.cpd.exclusions=**/*.generated.rs"
+      layout: "-Dsonar.sources=src -Dsonar.tests=tests,fuzz"
+    secrets: { SONAR_TOKEN: '${{ secrets.SONAR_TOKEN }}' }
+    permissions:
+      actions: read
+      contents: read
+      pull-requests: read
+
+  # pubrel's release workflow: on a pull request, a code change records
+  # what it changes and a release is the bump its changes require; on
+  # main, a published version is tagged and released.
+  release:
+    needs: ci
+    if: ${{ !cancelled() && needs.ci.result == 'success' && github.event_name != 'schedule' && github.event_name != 'workflow_dispatch' }}
+    uses: Sustenaut/pubrel/.github/workflows/release.yml@34153ad1eed951e1e1786dcbc27619959fa73433 # v0.9.1
+    with: {"pubrel-version": "v0.9.1", "semver-checks-version": "0.51.0"}
+    secrets: { RELEASE_APP_CLIENT_ID: '${{ secrets.RELEASE_APP_CLIENT_ID || vars.RELEASE_APP_CLIENT_ID }}', RELEASE_APP_KEY: '${{ secrets.RELEASE_APP_KEY }}' }
+    permissions:
+      contents: write
