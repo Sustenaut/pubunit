@@ -1,4 +1,0 @@
-{
-  "category": "internal",
-  "change": "The crate docs' heading on what pubunit leaves out no longer reads as a versioning section, SECURITY.md names OSV-Scanner, and the release's quality audit is audit/pubunit-0.2.0.md"
-}
