@@ -63,12 +63,16 @@ never a panic, a hang, or an allocation out of proportion to the input.
   RustSec advisory (vulnerable, unmaintained, unsound, or yanked), on a
   licence outside the permissive list, and on any source but crates.io
   (`deny.toml`);
+- OSV-Scanner on every committed lockfile (`Cargo.lock`, `fuzz/Cargo.lock`
+  and the test suite's `requirements.lock`): fails on a crate or package
+  with a known vulnerability in the OSV database, which gathers RustSec,
+  GitHub's advisories and others;
 - `cargo vet`: every dependency is covered by an audit imported from
   Mozilla, Google, the Bytecode Alliance, Zcash, ISRG or Embark Studios, by
   a publisher those organisations trust, or by an exemption that records
   the evidence that does exist (`supply-chain/`);
-- on a pull request, `pubrel check`, with cargo-semver-checks once a
-  release exists to compare against.
+- on a pull request, `pubrel check`, with cargo-semver-checks against the
+  last release.
 
 **In the package:** [`SUPPLY-CHAIN.md`](SUPPLY-CHAIN.md) lists every crate
 pubunit builds, for any target, whether it runs code at build time, and how

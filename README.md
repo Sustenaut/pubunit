@@ -16,7 +16,7 @@ Licensed under Apache-2.0.
 ### Documentation
 
 [docs.rs/pubunit](https://docs.rs/pubunit): the overview, the definitions
-format, a cookbook of examples, what this version does not do, why this crate
+format, a cookbook of examples, what pubunit does not do, why this crate
 exists, the crates considered instead, how every item is tested, and how each
 dependency is vouched for. The `pubunit` command is described below and by
 `pubunit --help`.
@@ -25,7 +25,7 @@ dependency is vouched for. The `pubunit` command is described below and by
 
 ```toml
 [dependencies]
-pubunit = "0.1"
+pubunit = "0.2"
 ```
 
 ### Example

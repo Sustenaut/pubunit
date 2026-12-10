@@ -7,7 +7,7 @@ use crate::Dimension;
 /// Why an expression, a definition or a check failed.
 ///
 /// Each variant carries what a message needs. [`Display`](fmt::Display)
-/// writes one line for a person; match on the variant to act on it.
+/// writes one line for a person. Match on the variant to act on it.
 #[derive(Clone, Debug, PartialEq, Eq)]
 #[non_exhaustive]
 pub enum Error {

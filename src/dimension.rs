@@ -234,7 +234,7 @@ impl From<Dimension> for BTreeMap<String, i32> {
 }
 
 impl fmt::Display for Dimension {
-    /// Base units with exponents, such as `m2.s-2.g`; `1` when
+    /// Base units with exponents, such as `m2.s-2.g`, or `1` when
     /// dimensionless. See [`Dimension::to_ucum`] for valid UCUM.
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         if self.is_dimensionless() {

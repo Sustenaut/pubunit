@@ -76,7 +76,7 @@ impl Definitions {
     ///
     /// Each is named `qudt:` and its QUDT local name, labelled with QUDT's
     /// English label, and carries its QUDT URI as `id`. The set is generated
-    /// at build time and checked against the pinned release; pubunit reads
+    /// at build time and checked against the pinned release. pubunit reads
     /// no RDF. The crate's `data/qudt/REPORT.md` lists the kinds left out
     /// and why: amount of substance, which UCUM counts as a number, is the
     /// commonest reason.
