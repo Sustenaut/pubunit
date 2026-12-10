@@ -59,7 +59,7 @@ The rest of this page:
   units and kinds as data.
 * [QUDT's quantity kinds](#qudts-quantity-kinds): a starting set of kinds.
 * [Examples](#example-a-currency): a short cookbook, failures included.
-* [What this version does not do](#what-this-version-does-not-do).
+* [What pubunit does not do](#what-pubunit-does-not-do).
 * [Why this crate?](#why-this-crate) and [related crates](#related-crates).
 * [Crate features](#crate-features), [minimum Rust
   version](#minimum-rust-version) and [versioning](#versioning).
@@ -103,7 +103,7 @@ described in its README and by `pubunit --help`.
   UCUM, the declared dimensions, and the units declared before it, so there
   are no cycles.
 - **`kinds`** ([`QuantityKind`]): a name, a dimension (base symbol to
-  exponent; mass is in grams, UCUM's base unit), and optionally the units
+  exponent, with mass in grams, UCUM's base unit), and optionally the units
   that may measure it, compared in normal form. Without `units`, any unit
   of the dimension may.
 
@@ -225,7 +225,7 @@ assert_eq!(reg.reduce_term(&tree)?, reg.reduce("N")?);
 # Ok::<(), Box<dyn std::error::Error>>(())
 ```
 
-# What this version does not do
+# What pubunit does not do
 
 - **Special units.** Logarithmic units (`dB`, `[pH]`, `Np`) have no linear
   factor, and [`Registry::reduce`] and [`Registry::convert`] refuse them.
