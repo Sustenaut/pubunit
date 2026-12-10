@@ -28,8 +28,8 @@ Versioning was renamed, SECURITY.md names OSV-Scanner, and four sentences
 joined by semicolons were split.
 
 The machine's rules are decided below. The 18 that need judgement were read
-against the source at that commit and are under "Sections met", each with
-what was checked.
+against the source at that commit. 17 are under "Sections met", each with
+what was checked, and section 3.3 falls short, without blocking a release.
 
 ## Blocks a release
 
@@ -37,7 +37,21 @@ None.
 
 ## Falls short of the standard
 
-None.
+1. **The oracle is not a dev-dependency and shares pubunit's source table**
+   (section 3.3; `tests/oracle.rs`, `Cargo.toml`). The rule asks for an oracle
+   that is a dev-dependency only. `tests/oracle.rs` compares every atom, every
+   prefixed atom and compound expressions with ucum-units' factors, but
+   ucum-units is a regular dependency, as pubunit is built on it, and both read
+   UCUM's essence table, as the crate docs' related-crates section says. So the
+   oracle checks grammar and arithmetic against a second implementation, not
+   the values. The values are checked by the 31 NIST SP 811 cases in
+   `testdata/conversions.json`, the 16 SI Brochure cases in
+   `testdata/si-derived.json` and UCUM's conformance cases
+   (`tests/features/conformance.feature`). No independent crate implements
+   UCUM exactly. To meet the rule as written: add octofhir-ucum 0.6.1, run by
+   hand on 2026-10-12, as a dev-dependency oracle compared within tolerance,
+   as the ucum-units comparison is, at the cost of its dependency tree under
+   cargo vet. Does not block a release.
 
 ## Worth considering
 
@@ -95,12 +109,6 @@ None.
   dimension algebra as a group, `to_ucum` reducing to itself, conversion
   round trips and composition, reduction as a homomorphism, and parse
   reading back its own output.
-- **§3.3 oracles:** `tests/oracle.rs` compares every atom, every prefixed
-  atom and compound expressions with ucum-units' factors. ucum-units is a
-  regular dependency, as pubunit is built on it, not a dev-dependency: the
-  related-crates section says the oracle shares the source table, so it
-  checks parsing and arithmetic, and the values are checked by §3.1's
-  vectors. No other crate implements UCUM exactly to compare with.
 - **§3.4 covers:** spot-checked the comments in `src/dimension.rs`,
   `tests/registry.rs` and `tests/properties.rs`. Each test exercises what it
   names: `overflow_is_refused_not_wrapped`
