@@ -18,6 +18,12 @@
   },
   "install": "cargo install --locked pubunit --version {version}, or cargo add pubunit@{version}",
   "key": "pub:sha2-256:wsozvmedybthbybojab3fxn3sg3dtivfqbpnysufebv5yxyxbrcq",
+  "keys": {
+    "schryer": [
+      "pub:sha2-256:wsozvmedybthbybojab3fxn3sg3dtivfqbpnysufebv5yxyxbrcq",
+      "pub:sha2-384:jk2sha34epjaxkndbqyuinjrmsfdiomx3cdp2sda7au62epswazrmlf42c2pgcy3btcwrpgbr3ve4"
+    ]
+  },
   "semver-checks": true,
   "security": {
     "checks": [
