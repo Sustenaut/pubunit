@@ -26,8 +26,8 @@ macro (P): code that runs while compiling.
 | `serde_derive` | 1.0.230 | P | trusted publisher (dtolnay) | Trusted by Mozilla, ISRG and the Bytecode Alliance, whose audits this project imports; pubunit adopts their decision rather than re-reviewing, as publet and pubrel do. |
 | `serde_json` | 1.0.157 | B | trusted publisher (dtolnay) | Trusted by Mozilla, ISRG and the Bytecode Alliance, whose audits this project imports; pubunit adopts their decision rather than re-reviewing, as publet and pubrel do. |
 | `syn` | 3.0.9 | - | trusted publisher (dtolnay) | Trusted by Mozilla, ISRG and the Bytecode Alliance, whose audits this project imports; pubunit adopts their decision rather than re-reviewing, as publet and pubrel do. |
-| `thiserror` | 2.0.21 | B | trusted publisher (dtolnay) | Trusted by Mozilla, ISRG and the Bytecode Alliance, whose audits this project imports; pubunit adopts their decision rather than re-reviewing, as publet and pubrel do. |
-| `thiserror-impl` | 2.0.21 | P | trusted publisher (dtolnay) | Trusted by Mozilla, ISRG and the Bytecode Alliance, whose audits this project imports; pubunit adopts their decision rather than re-reviewing, as publet and pubrel do. |
+| `thiserror` | 2.0.24 | B | trusted publisher (dtolnay) | Trusted by Mozilla, ISRG and the Bytecode Alliance, whose audits this project imports; pubunit adopts their decision rather than re-reviewing, as publet and pubrel do. |
+| `thiserror-impl` | 2.0.24 | P | trusted publisher (dtolnay) | Trusted by Mozilla, ISRG and the Bytecode Alliance, whose audits this project imports; pubunit adopts their decision rather than re-reviewing, as publet and pubrel do. |
 | `ucum-units` | 0.1.0 | B | audited by this project | Read in full on 2026-10-12: src/ (1,768 lines: analysis, dimension, display,
 error, lib, parser, quantity, tables) and build.rs (135 lines).
 
