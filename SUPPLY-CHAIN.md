@@ -18,7 +18,7 @@ macro (P): code that runs while compiling.
 | `num-bigint` | 0.5.1 | - | trusted publisher (cuviper) | Trusted by Mozilla, ISRG and the Bytecode Alliance, whose audits this project imports; pubunit adopts their decision rather than re-reviewing, as publet and pubrel do. |
 | `num-integer` | 0.1.47 | - | trusted publisher (cuviper) | Trusted by Mozilla, ISRG and the Bytecode Alliance, whose audits this project imports; pubunit adopts their decision rather than re-reviewing, as publet and pubrel do. |
 | `num-traits` | 0.2.19 | B | audited by bytecode-alliance |  |
-| `proc-macro2` | 1.0.109 | B | trusted publisher (dtolnay) | Trusted by Mozilla, ISRG and the Bytecode Alliance, whose audits this project imports; pubunit adopts their decision rather than re-reviewing, as publet and pubrel do. |
+| `proc-macro2` | 1.0.112 | B | trusted publisher (dtolnay) | Trusted by Mozilla, ISRG and the Bytecode Alliance, whose audits this project imports; pubunit adopts their decision rather than re-reviewing, as publet and pubrel do. |
 | `quote` | 1.0.47 | B | audited by mozilla |  |
 | `roxmltree` | 0.21.1 | - | not audited (exempt) | Build-time only: ucum-units' build script reads its bundled ucum-essence.xml with it; nothing of it is linked into pubunit. No audit in the imported sets as of 2026-10-12. It forbids unsafe code (#![forbid(unsafe_code)] in src/lib.rs, read 2026-10-12). |
 | `serde` | 1.0.230 | B | trusted publisher (dtolnay) | Trusted by Mozilla, ISRG and the Bytecode Alliance, whose audits this project imports; pubunit adopts their decision rather than re-reviewing, as publet and pubrel do. |
