@@ -30,8 +30,8 @@ user-login = "cuviper"
 user-name = "Josh Stone"
 
 [[publisher.proc-macro2]]
-version = "1.0.107"
-when = "2026-07-19"
+version = "1.0.109"
+when = "2026-12-26"
 user-id = 3618
 user-login = "dtolnay"
 user-name = "David Tolnay"
