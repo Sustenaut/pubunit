@@ -7,7 +7,7 @@
       "sonar-args": "-Dsonar.cpd.exclusions=**/*.generated.rs"
     },
     "release": {
-      "pubrel": "0.11.3"
+      "pubrel": "0.11.4"
     }
   },
   "bin": "pubunit",
