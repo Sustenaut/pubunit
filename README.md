@@ -99,7 +99,8 @@ The oldest Rust version it builds on is `rust-version` in [`Cargo.toml`](https:/
 
 <!-- pubrules:end minimum -->
 
-ucum-units needs that version. The minimum may rise in a release that bumps the minor version, and never in a patch release.
+ucum-units sets the minimum Rust version. It may rise in a release that bumps the minor version,
+and never in a patch release.
 
 ### Security
 
