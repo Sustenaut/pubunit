@@ -11,8 +11,6 @@ declared, so a joule is not a newton-metre, and a starting set of them
 comes from [QUDT](https://www.qudt.org). Every factor and conversion is an
 exact rational, never a float.
 
-Licensed under Apache-2.0.
-
 ### Documentation
 
 [docs.rs/pubunit](https://docs.rs/pubunit): the overview, the definitions
@@ -83,14 +81,43 @@ $ pubunit --defs examples/publication-0.json check J torque
 pubunit: `torque` does not allow `J`; it allows N.m
 ```
 
+### Versioning
+
+<!-- pubrules:begin versioning -->
+
+pubrel works out each release's version from what changed since the last one. From 1.0, a change that breaks what users rely on raises the major version, an addition the minor version and a fix the patch version. Below 1.0 each moves one place: at `0.y.z`, a break raises `y`, and anything else raises `z`. CI compares the library's public API with its last release's.
+
+What each release changed is in [`CHANGELOG.md`](https://github.com/Sustenaut/pubunit/blob/main/CHANGELOG.md).
+
+<!-- pubrules:end versioning -->
+
 ### Minimum Rust version
 
-Rust 1.89, which ucum-units needs, tested in CI. The minimum may rise in a
-release that bumps the minor version, and never in a patch release.
+<!-- pubrules:begin minimum -->
+
+The oldest Rust version it builds on is `rust-version` in [`Cargo.toml`](https://github.com/Sustenaut/pubunit/blob/main/Cargo.toml). CI builds it on that version.
+
+<!-- pubrules:end minimum -->
+
+ucum-units sets the minimum Rust version. It may rise in a release that bumps the minor version,
+and never in a patch release.
 
 ### Security
 
-Report a vulnerability privately through the repository's Security tab.
-[`SECURITY.md`](SECURITY.md) describes what is checked, and
-[`SUPPLY-CHAIN.md`](SUPPLY-CHAIN.md) how each dependency is vouched for.
+<!-- pubrules:begin security -->
+
+Please report a vulnerability [privately](https://github.com/Sustenaut/pubunit/security/advisories/new), not in a public issue. [`SECURITY.md`](https://github.com/Sustenaut/pubunit/blob/main/SECURITY.md) says what is checked, and what it doesn't protect against.
+
+<!-- pubrules:end security -->
+
+[`SUPPLY-CHAIN.md`](SUPPLY-CHAIN.md) lists how each dependency is vouched for.
+
+### Licence
+
+<!-- pubrules:begin licence -->
+
+Licensed under Apache-2.0: see [`LICENSE`](https://github.com/Sustenaut/pubunit/blob/main/LICENSE).
+
+<!-- pubrules:end licence -->
+
 UCUM's table is used under the UCUM licence: see [`NOTICE`](NOTICE).
