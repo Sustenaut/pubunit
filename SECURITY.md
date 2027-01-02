@@ -37,7 +37,8 @@ never a panic, a hang, or an allocation out of proportion to the input.
 
 ## What is checked in pubunit itself
 
-**On every pull request and push to `main`, CI runs:**
+**On every pull request, in the merge queue, on every push to `main` and
+every night, CI runs:**
 
 - `cargo fmt --check`;
 - `cargo clippy` with the `all` and `pedantic` groups, `unwrap_used`,
@@ -49,16 +50,11 @@ never a panic, a hang, or an allocation out of proportion to the input.
 - `cargo doc`, with warnings as errors, and `cargo publish --dry-run`;
 - the unit tests, doctests, property tests, test vectors from NIST SP 811
   and the SI Brochure, and the oracle test against ucum-units, on Linux,
-  macOS and Windows, and on a 32-bit (i686) and a big-endian (s390x) target
-  under emulation;
+  macOS and Windows;
 - a guard that every public function has an example and every `// covers:`
   comment names a real item, with `TESTING.md` generated from them;
-- a build on the minimum Rust version;
 - the Gherkin suite, which runs the built binary, with UCUM's own functional
   tests;
-- fuzzing of the parser, reduction and conversion, the number reader, and
-  the definitions reader (`fuzz/`), after replaying every input that once found a bug
-  (`fuzz/regressions/`);
 - `cargo deny check`: fails on any crate in the dependency tree with a
   RustSec advisory (vulnerable, unmaintained, unsound, or yanked), on a
   licence outside the permissive list, and on any source but crates.io
@@ -73,6 +69,19 @@ never a panic, a hang, or an allocation out of proportion to the input.
   the evidence that does exist (`supply-chain/`);
 - on a pull request, `pubrel check`, with cargo-semver-checks against the
   last release.
+
+**In the merge queue, on every push to `main` and every night, CI also
+runs:**
+
+- the tests on a 32-bit (i686) and a big-endian (s390x) target, under
+  emulation;
+- a build on the minimum Rust version;
+- fuzzing of the parser, reduction and conversion, the number reader, and
+  the definitions reader (`fuzz/`), after replaying every input that once found a bug
+  (`fuzz/regressions/`).
+
+These three don't run on a pull request before it enters the merge queue.
+A push to `main` skips a check that already passed on the same files.
 
 **In the package:** [`SUPPLY-CHAIN.md`](SUPPLY-CHAIN.md) lists every crate
 pubunit builds, for any target, whether it runs code at build time, and how
