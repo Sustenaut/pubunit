@@ -19,12 +19,23 @@ exists, the crates considered instead, how every item is tested, and how each
 dependency is vouched for. The `pubunit` command is described below and by
 `pubunit --help`.
 
-### Usage
+### Installing
 
-```toml
-[dependencies]
-pubunit = "0.2"
+<!-- pubrules:begin install -->
+
+The program, from crates.io:
+
+```sh
+cargo install --locked pubunit
 ```
+
+The library, in your own crate:
+
+```sh
+cargo add pubunit
+```
+
+<!-- pubrules:end install -->
 
 ### Example
 
@@ -50,10 +61,6 @@ fn main() -> Result<(), pubunit::Error> {
 ```
 
 ### The command
-
-```sh
-cargo install --locked pubunit
-```
 
 | Command | What it does |
 |---|---|
