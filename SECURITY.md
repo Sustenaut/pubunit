@@ -43,7 +43,9 @@ never a panic, a hang, or an allocation out of proportion to the input.
 It doesn't protect against a definition that is wrong: a declared unit's factor,
 or a kind's dimension, is taken as it is written. Nor does it bound a tree that a
 program builds itself and gives to `Registry::reduce_term`. The limits on length
-and depth hold for text, and ucum-units doesn't read such a tree.
+and depth hold for text, and ucum-units doesn't read such a tree. One nested
+deeply enough overflows the stack, which ends the whole program rather than giving
+an error.
 
 ## What is checked in pubunit itself
 
